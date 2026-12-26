@@ -29,7 +29,7 @@ function emitPresence() { for (const id of users.keys()) emitFriends(id); }
 io.on("connection", socket => {
   socket.on("profile:join", raw => {
     const username = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 20);
-    if (!/^[\\p{L}\\p{N}_ -]{2,20}$/u.test(username)) return socket.emit("profile:error", "Имя: от 2 до 20 символов.");
+    if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(username)) return socket.emit("profile:error", "Имя: от 2 до 20 символов.");
     const key = username.toLowerCase(), old = names.get(key);
     if (old && old !== socket.id) return socket.emit("profile:error", "Это имя уже занято. Попробуй другое.");
     users.set(socket.id, { username, friends: new Set() }); names.set(key, socket.id);
