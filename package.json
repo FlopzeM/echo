@@ -1,7 +1,9 @@
 {
-  "name": "echo-voice-social",
-  "version": "1.0.0",
+  "name": "echo-social",
+  "version": "2.0.0",
   "private": true,
+  "description": "Echo social chat app",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
