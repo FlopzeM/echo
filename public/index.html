@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b14"><title>Echo — общение ближе</title>
+<meta name="theme-color" content="#090b14"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Echo"><title>Echo — общение ближе</title>
 <style>
 :root{color-scheme:dark;--bg:#090b14;--panel:#111625;--panel2:#171f31;--line:#273149;--text:#f4f6ff;--muted:#9aa6bd;--accent:#8b7cff;--accent2:#39d9c3}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24204c 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
@@ -40,4 +45,11 @@ $("addFriend").onclick=()=>{const name=prompt("Введи точный никн�
 $("newGroup").onclick=()=>{if(!friends.length)return toast("Сначала добавь хотя бы одного друга.");const name=prompt("Название группы:");if(!name)return;const choices=friends.map((f,i)=>`${i+1}. ${f.username}`).join("\\n");const selected=prompt("Введи номера друзей через запятую:\\n"+choices);if(!selected)return;const ids=selected.split(",").map(x=>friends[Number(x.trim())-1]?.id).filter(Boolean);socket.emit("group:create",{name,memberIds:ids})};
 $("logout").onclick=async()=>{try{await fetch("/api/logout",{method:"POST",headers:headers()})}catch(e){}localStorage.removeItem("echoToken");token=null;if(socket)socket.disconnect();showAuth()};
 boot();
-</script></body></html>
+</script></body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(err => console.log("Echo offline setup:", err));
+  });
+}
+</script></html>
